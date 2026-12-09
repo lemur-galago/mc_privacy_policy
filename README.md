@@ -1,43 +1,58 @@
 # Privacy Policy
-Aliaksei Murankou, as leader of the development team, created the Mobile lsFusion client application as a free application. This App is provided free of charge by Aliaksei Murankou and is intended to be used "as is"
 
-This page is used to inform visitors of my policies regarding the collection, use and disclosure of Personal Information should anyone choose to use my Service.
+**English** · [Русский](README.ru.md)
 
-If you choose to use my Service, you consent to the collection and use of personal information in accordance with this policy. The personal information I collect is used to provide the Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+**Application:** Mobile lsFusion client (`org.lsfusion.mobileclient`)<br>
+**Effective Date:** December 9, 2026
 
-The term "personal information" as used herein is defined as any information that identifies or can be used to identify, contact or locate the person to whom such information relates. Personal information also includes other sensitive information about both the user and the device on which the application is used.
+## 1. General Provisions and Allocation of Roles
 
-## Collection and use of personal information
-The app does not collect, share or store any personal information about users outside of the device, including personally identifiable information, financial, payment and account information, phone book, contacts, call and SMS data, health data, health and sports platform data, device location data and lists of other applications on the device, microphone and camera data, and other sensitive information about the device or its use.
+The publisher of the application is `galago.by` ("Developer", "Publisher"). The Developer provides the Mobile lsFusion client application (the "App") free of charge on an "as is" basis. This Privacy Policy describes what data is processed when using the App, for what purposes it is used, and to whom it is transmitted.
 
-For a better experience, while using my Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way.
+The App is a universal mobile client for connecting to business solutions built on the [lsFusion](https://lsfusion.org/) platform. Independent parties are involved in the operation of the App:
 
-The app does use third-party services that may collect information used to identify you.
+* **App Publisher (`galago.by`):** Develops and publishes the client software, does not maintain a centralized user database, and does not control the content or business logic of connected servers.
+* **Connected Server Operator:** The preconfigured demonstration server (`https://demo.lsfusion.org/mycompany/`) is operated by the author of the [lsFusion](https://lsfusion.org/) platform. When connecting to an organization's production server, system administration and data processing practices are governed by the administrator and owner of that respective server.
 
-Link to the privacy policy of third-party service providers used by the app: [Google Play Services](https://www.google.com/policies/privacy/)
+## 2. Data Processed and Transmitted
 
-## Cookies
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory. This Service does not use these “cookies” explicitly. However, the app may use third-party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+The Publisher does not sell or rent user data. When interacting with a business application, the mobile client transmits data to the lsFusion server configured in the App settings. Firebase processes technical information to deliver push notifications. When scanning with the camera, Google ML Kit transmits technical information to Google for diagnostics and scanner performance evaluation.
 
-Service Providers I may employ third-party companies and individuals due to the following reasons:
+* **Login Credentials (User ID):** The App does not provide new account registration. Users sign in using an existing account on the selected lsFusion server. The username and password entered in the native App interface are transmitted directly to the specified server for authentication and session maintenance.
+* **Device and Push Notification Identifiers:**
+    * The App uses Firebase Cloud Messaging (FCM) to deliver push notifications. Upon sign-in, the App requests an FCM registration token even when notifications are disabled. The token is available to the connected web application via `getAppInfo()` if it has been obtained, notifications are enabled in the client settings, and notifications are permitted by the operating system.
+    * To support push messaging services, an internal Firebase Installation ID is used by Firebase.
+    * The mobile client generates its own installation identifier, which the connected web application may retrieve via `getAppInfo()`.
+* **Photos Taken Within the App:** Upon request from a connected business application (for example, to attach a product photo to a document), the user may capture an image using the device camera. The purpose of the image is determined by the selected business application; the photo is passed to the web application or uploaded directly to the configured lsFusion server.
+* **Barcode Scanning:** A barcode may be scanned using the device camera or a hardware scanner. Depending on the command from the business application, the recognized result is returned to the web application or sent directly to the configured lsFusion server. When scanning with the camera, the bundled Google ML Kit Barcode Scanning library recognizes the barcode locally on the device, while Google ML Kit transmits technical information to Google, including an SDK installation identifier, processing time, and error codes. Camera frames and recognized barcode values are not sent to Google by the SDK.
+* **Technical Terminal Information:** Basic technical device parameters (such as terminal model, OS version, and client version) may be transmitted to the connected lsFusion server to ensure proper interface rendering and operation.
+* **Local Storage and Backup:** Connection settings (server URL, interface preferences) and web session data are stored locally in device memory and may be included in Android system backups in accordance with your device settings.
 
-* To facilitate our Service;
-* To provide the Service on our behalf;
-* To perform Service-related services;
-* To assist us in analyzing how our Service is used.
+## 3. Server Connections and Data Transmission Security
 
-I want to inform users of this Service that these third parties have access to their Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
+The App supports connections to lsFusion servers over both HTTPS and HTTP protocols (including connections via a local IP address or internal domain name on an organization's local network).
 
-## Security
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+When connecting over HTTPS, communication with the server is protected using TLS. When connecting over HTTP, credentials and operational data are transmitted without transport encryption, including within an organization's local network. Using HTTPS exclusively is strongly recommended on public and untrusted networks.
 
-## Other Services
-This App a thin client of [lsFusion platform](https://lsfusion.org/) based solutions. If you used this app, you will be directed to web interface of that service. Note that these lsFusion based services are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these Apps. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites, services, apps or solutions.
+On Android 17 and later, the App may request local network access permission during sign-in or server address verification if the configured server resides on a local network.
 
-## Privacy
-These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under 13 years of age. In the case I discover that a child under 13 has provided me with personal information, I immediately delete this from my servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so that I will be able to do the necessary actions.
+## 4. Third-Party Services and Web Content
 
-## Changes to This Privacy Policy
-I may update my Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
+When interacting with a connected lsFusion server, the primary user interface is rendered inside a WebView component and served by the connected server. The Publisher has no control over the privacy policies, cookies, or data processing practices of such servers.
 
-This policy is effective of 2023-05-11
+For push notification delivery (Firebase Cloud Messaging) and local barcode scanning (Google ML Kit), the App relies on Google Play Services / Firebase components, where the processing of technical identifiers and diagnostic metrics is governed by the [Google Privacy Policy](https://policies.google.com/privacy).
+
+## 5. Data Retention and Deletion
+
+* **Local Data on the Device:** You may delete stored settings, cache, and session data at any time by clearing the App's storage in Android settings or by uninstalling the App from your device.
+* **Data on the Connected Server:** Uninstalling the App from your device does not delete data stored on the server. Retention periods and deletion procedures for user accounts, uploaded photos, and business documents are determined by the operator of the respective lsFusion server — please contact your system administrator regarding such requests.
+* **Google / Firebase Technical Identifiers:** Retention and deletion of diagnostic metrics and Firebase identifiers are governed by Google's policies and the Google Privacy Policy.
+* **Inquiries to the Publisher:** For questions regarding the App and client-side data handling, you may contact the Developer via email at [support@luxsoft.by](mailto:support@luxsoft.by).
+
+## 6. Children's Privacy
+
+The App is intended for corporate and professional use and is not directed at children (including individuals under the age of 13 or any other age of digital consent established by applicable law). The Developer does not knowingly collect personal information from children. If you become aware that a child has provided personal information through the App, please contact the Developer at [support@luxsoft.by](mailto:support@luxsoft.by) so appropriate action can be taken.
+
+## 7. Changes to This Privacy Policy
+
+This Privacy Policy may be updated from time to time. The current version will always be posted on this page with an updated effective date.
