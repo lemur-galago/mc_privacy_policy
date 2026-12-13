@@ -78,9 +78,10 @@ onWebClientStarted() + {
 
 | Метод | Назначение | С версии | Раздел |
 |-------|------------|----------|--------|
-| `showToast(text)` | Всплывающее сообщение (Toast) | 2.0.0006 | [Toast](#toast) |
+| `showToast(text)` | Всплывающее сообщение (Toast) | 2.0.0006 (HTML с 2.0.0020) | [Toast](#toast) |
 | `showMessage(text)` | Диалог с сообщением | 2.0.0014 | [Message](#message) |
 | `playNotify()`, `playAlarm()`, `playRingtone()` | Воспроизведение стандартных звуков Android | 2.0.0018 | [Звуковые уведомления](#звуковые-уведомления) |
+| `playError()` | Короткий звуковой сигнал ошибки | 2.0.0020 | [Звуковые уведомления](#звуковые-уведомления) |
 | `stopRingtone()` | Остановка воспроизведения звука | 2.0.0018 | [Звуковые уведомления](#звуковые-уведомления) |
 | `captureImage(tag[, callback])` | Снимок камерой | 2.0.0006 | [Снимок камерой Android-устройства](#снимок-камерой-android-устройства) |
 | `readBarcode(tag[, callback])` | Сканирование штрихкодов камерой | 2.0.0015 (`callback` - с 2.0.0018) | [Сканирование штрихкодов камерой Android-устройства](#сканирование-штрихкодов-камерой-android-устройства) |
@@ -92,7 +93,16 @@ onWebClientStarted() + {
 
 ### Toast
 
-Через интерфейс `MobileDataTerminal` можно вызвать стандартный Android-Toast с сообщением:
+Метод `MobileDataTerminal.showToast(text)` показывает короткое всплывающее сообщение (Toast).
+
+С версии 2.0.0020 клиент обрабатывает текст как HTML. Можно выделить текст полужирным (`<b>`),
+курсивом (`<i>`), подчеркнуть его (`<u>`) или задать цвет (`<font color="#ff4040">`).
+Для переноса строки используйте `<br>` или символ новой строки (`\n`). Клиент сам заменяет каждый
+такой символ на `<br>`. Если в сообщение подставляются данные, экранируйте в них `&`, `<` и `>`
+как `&amp;`, `&lt;` и `&gt;`, чтобы клиент показал их буквально.
+
+На Android 12 и выше [Toast в этом приложении ограничен двумя строками](https://developer.android.com/guide/topics/ui/notifiers/toasts).
+На узком экране даже короткая фраза может занять обе строки. Самую важную информацию указывайте в начале.
 
 Файл _mdt.js_
 
@@ -128,6 +138,13 @@ onWebClientInit() + {
 onWebClientStarted() + {
     SHOW mdtDemo;
 }
+```
+
+Например, в модуле `Toast.lsf` можно заменить строку с `INTERNAL CLIENT`, чтобы выделить заголовок
+и показать пояснение со следующей строки (с версии 2.0.0020).
+
+```Lsf
+INTERNAL CLIENT 'showToast' PARAMS '<b>Ошибка</b>\nТовар не найден' TO flag;
 ```
 
 Аналогичным образом можно вызвать Toast в другом соединении. Пример ниже показывает Toast во всех активных соединениях,
@@ -244,13 +261,15 @@ onWebClientStarted() + {
 
 `MobileDataTerminal.playRingtone()`
 
-Остановить воспроизведение можно методом:
+С версии 2.0.0020 метод `MobileDataTerminal.playError()` однократно воспроизводит встроенный
+двухтональный сигнал ошибки. После окончания сигнала вызывать `stopRingtone()` не нужно.
 
-`MobileDataTerminal.stopRingtone()`
+Метод `MobileDataTerminal.stopRingtone()` останавливает любой из этих звуков. Запуск нового звука
+прерывает предыдущий. На Android 9 и выше для всех четырёх звуков действует настройка «Уровень громкости, %»,
+если в разделе «Уведомления» включено «Регулировать громкость».
 
-Метод останавливает любой из трех звуков. Запуск нового звука прерывает воспроизведение предыдущего. Если в
-настройках приложения (раздел "Уведомления") включено "Регулировать громкость", звук воспроизводится с громкостью из
-настройки "Уровень громкости, %" (на Android 9 и выше).
+В примере функция `playError()` проверяет, доступен ли метод. В старых версиях клиента и в обычном
+браузере она пропускает сигнал.
 
 Пример:
 
@@ -272,6 +291,12 @@ function playAlarm() {
 function playRingtone() {
     if (typeof MobileDataTerminal === 'undefined') return
     MobileDataTerminal.playRingtone()
+    return true
+}
+
+function playError() {
+    if (typeof MobileDataTerminal === 'undefined' || typeof MobileDataTerminal.playError !== 'function') return
+    MobileDataTerminal.playError()
     return true
 }
 
@@ -307,6 +332,10 @@ ringtone 'Звонок' () {
     IF NOT flag() THEN MESSAGE 'Это не мобильный клиент';
 }
 
+playError 'Сигнал ошибки' () {
+    INTERNAL CLIENT 'playError';
+}
+
 stop 'Остановить' () {
     LOCAL flag = BOOLEAN();
     INTERNAL CLIENT 'stopRingtone' TO flag;
@@ -314,7 +343,7 @@ stop 'Остановить' () {
 }
 
 FORM mdtDemo 'Demo'
-    PROPERTIES () notify, alarm, ringtone, stop
+    PROPERTIES () notify, alarm, ringtone, playError, stop
 ;
 
 onWebClientInit() + {
