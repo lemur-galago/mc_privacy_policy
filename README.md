@@ -3,7 +3,7 @@
 **English** · [Русский](README.ru.md)
 
 **Application:** Mobile lsFusion client (`org.lsfusion.mobileclient`)<br>
-**Effective Date:** December 9, 2026
+**Effective Date:** December 20, 2026
 
 ## 1. General Provisions and Allocation of Roles
 
@@ -18,7 +18,8 @@ The App is a universal mobile client for connecting to business solutions built 
 
 The Publisher does not sell or rent user data. When interacting with a business application, the mobile client transmits data to the lsFusion server configured in the App settings. Firebase processes technical information to deliver push notifications. When scanning with the camera, Google ML Kit transmits technical information to Google for diagnostics and scanner performance evaluation.
 
-* **Login Credentials (User ID):** The App does not provide new account registration. Users sign in using an existing account on the selected lsFusion server. The username and password entered in the native App interface are transmitted directly to the specified server for authentication and session maintenance.
+* The App sends your **username and password** directly to the selected lsFusion server to authenticate you and maintain your session. You sign in with an existing account on that server. The App does not register new accounts.
+* **Saving sign-in details** is off by default. Under “Remember sign-in details” in Settings, you can choose “Username only” or “Username and password”. Once the server verifies your credentials, the App saves the selected details on your device, replacing any previously saved sign-in details. The next time you open the App, it fills in the form. If you save your password, anyone with access to the device can sign in as you.
 * **Device and Push Notification Identifiers:**
     * The App uses Firebase Cloud Messaging (FCM) to deliver push notifications. Upon sign-in, the App requests an FCM registration token even when notifications are disabled. The token is available to the connected web application via `getAppInfo()` if it has been obtained, notifications are enabled in the client settings, and notifications are permitted by the operating system.
     * To support push messaging services, an internal Firebase Installation ID is used by Firebase.
@@ -26,7 +27,7 @@ The Publisher does not sell or rent user data. When interacting with a business 
 * **Photos Taken Within the App:** Upon request from a connected business application (for example, to attach a product photo to a document), the user may capture an image using the device camera. The purpose of the image is determined by the selected business application; the photo is passed to the web application or uploaded directly to the configured lsFusion server.
 * **Barcode Scanning:** A barcode may be scanned using the device camera or a hardware scanner. Depending on the command from the business application, the recognized result is returned to the web application or sent directly to the configured lsFusion server. When scanning with the camera, the bundled Google ML Kit Barcode Scanning library recognizes the barcode locally on the device, while Google ML Kit transmits technical information to Google, including an SDK installation identifier, processing time, and error codes. Camera frames and recognized barcode values are not sent to Google by the SDK.
 * **Technical Terminal Information:** Basic technical device parameters (such as terminal model, OS version, and client version) may be transmitted to the connected lsFusion server to ensure proper interface rendering and operation.
-* **Local Storage and Backup:** Connection settings (server URL, interface preferences) and web session data are stored locally in device memory and may be included in Android system backups in accordance with your device settings.
+* The App **encrypts saved sign-in details** using a key from Android Keystore. Android Auto Backup excludes the file containing these details. App settings and web session data may be backed up depending on your device settings.
 
 ## 3. Server Connections and Data Transmission Security
 
@@ -44,7 +45,8 @@ For push notification delivery (Firebase Cloud Messaging) and local barcode scan
 
 ## 5. Data Retention and Deletion
 
-* **Local Data on the Device:** You may delete stored settings, cache, and session data at any time by clearing the App's storage in Android settings or by uninstalling the App from your device.
+* To **delete saved sign-in details**, select “Don’t remember”. To remove your password and keep your username, select “Username only”. The App deletes the saved username and password when you switch servers or explicitly sign out. If the server rejects your credentials during the sign-in check, the App removes the saved password. Closing the App does not delete saved sign-in details.
+* To delete **all local data**, including saved sign-in details, settings, cache and session data, clear the App’s storage in Android settings or uninstall the App.
 * **Data on the Connected Server:** Uninstalling the App from your device does not delete data stored on the server. Retention periods and deletion procedures for user accounts, uploaded photos, and business documents are determined by the operator of the respective lsFusion server — please contact your system administrator regarding such requests.
 * **Google / Firebase Technical Identifiers:** Retention and deletion of diagnostic metrics and Firebase identifiers are governed by Google's policies and the Google Privacy Policy.
 * **Inquiries to the Publisher:** For questions regarding the App and client-side data handling, you may contact the Developer via email at [support@luxsoft.by](mailto:support@luxsoft.by).
